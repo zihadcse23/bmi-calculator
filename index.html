@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="calculator-container">
+            <div class="header">
+                <h1><i class="fas fa-calculator"></i> BMI Calculator</h1>
+                <p>Calculate your Body Mass Index with accurate results</p>
+            </div>
+            
+            <div class="calculator-body">
+                <div class="personal-info">
+                    <div class="input-group">
+                        <label for="fullname">
+                            <i class="fas fa-user"></i> Full Name <span class="required-star">*</span>
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-signature"></i>
+                            <input type="text" id="fullname" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="error" id="name-error">
+                            <i class="fas fa-exclamation-circle"></i> Please enter your name
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="age">
+                            <i class="fas fa-birthday-cake"></i> Age <span class="required-star">*</span>
+                        </label>
+                        <div class="input-container">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="number" id="age" placeholder="Your age" min="1" max="120" required>
+                        </div>
+                        <div class="error" id="age-error">
+                            <i class="fas fa-exclamation-circle"></i> Please enter a valid age (1-120)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="unit-toggle">
+                    <button id="metric-btn" class="active">
+                        <i class="fas fa-ruler"></i> Metric (kg/cm)
+                    </button>
+                    <button id="imperial-btn">
+                        <i class="fas fa-ruler-combined"></i> Imperial (lbs/in)
+                    </button>
+                </div>
+                
+                <div class="input-group">
+                    <label for="weight">
+                        <i class="fas fa-weight"></i> <span id="weight-label">Weight (kg)</span> <span class="required-star">*</span>
+                    </label>
+                    <div class="input-container">
+                        <i class="fas fa-weight-hanging"></i>
+                        <input type="number" id="weight" placeholder="Enter your weight" min="1" step="0.1" required>
+                    </div>
+                    <div class="error" id="weight-error">
+                        <i class="fas fa-exclamation-circle"></i> Please enter a valid weight
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="height">
+                        <i class="fas fa-ruler-vertical"></i> <span id="height-label">Height (cm)</span> <span class="required-star">*</span>
+                    </label>
+                    <div class="input-container">
+                        <i class="fas fa-arrows-alt-v"></i>
+                        <input type="number" id="height" placeholder="Enter your height" min="1" step="0.1" required>
+                    </div>
+                    <div class="error" id="height-error">
+                        <i class="fas fa-exclamation-circle"></i> Please enter a valid height
+                    </div>
+                </div>
+                
+                <button class="submit-btn" onclick="submitForm()">
+                    <i class="fas fa-paper-plane"></i> Submit
+                </button>
+                
+                <div class="security-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Your data is secure and processed locally. Nothing is stored or sent to servers.</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-container" id="results-container">
+            <div class="header">
+                <h1><i class="fas fa-chart-line"></i> Results</h1>
+                <p>Your BMI analysis will appear here</p>
+            </div>
+            
+            <div class="results-body">
+                <div class="results-placeholder" id="results-placeholder">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>No results yet</h3>
+                    <p>Enter your information and click "Submit" to see your results here</p>
+                </div>
+                
+                <div class="result-content" id="result-content">
+                    <div class="result-header">
+                        <h3>BMI Analysis Report</h3>
+                    </div>
+                    
+                    <div class="user-info" id="user-info">
+                        <div class="user-info-item">
+                            <span class="user-info-label">Name:</span>
+                            <span class="user-info-value" id="user-name">--</span>
+                        </div>
+                        <div class="user-info-item">
+                            <span class="user-info-label">Age:</span>
+                            <span class="user-info-value" id="user-age">--</span>
+                        </div>
+                        <div class="user-info-item">
+                            <span class="user-info-label">Weight:</span>
+                            <span class="user-info-value" id="user-weight">--</span>
+                        </div>
+                        <div class="user-info-item">
+                            <span class="user-info-label">Height:</span>
+                            <span class="user-info-value" id="user-height">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bmi-result">
+                        <div class="bmi-value" id="bmi-value">--</div>
+                        <div class="bmi-category" id="bmi-category">--</div>
+                    </div>
+                    
+                    <div class="bmi-details" id="bmi-details">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                    
+                    <div class="bmi-scale-container">
+                        <div class="scale-labels">
+                            <span>Underweight</span>
+                            <span>Normal</span>
+                            <span>Overweight</span>
+                            <span>Obese</span>
+                        </div>
+                        <div class="bmi-scale">
+                            <div class="scale-segment scale-underweight">&lt;18.5</div>
+                            <div class="scale-segment scale-normal">18.5-24.9</div>
+                            <div class="scale-segment scale-overweight">25-29.9</div>
+                            <div class="scale-segment scale-obese">≥30</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bmi-info" id="bmi-info">
+                        BMI is a measure of body fat based on height and weight. It's a useful screening tool but doesn't directly measure body fat.
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="print-btn" onclick="printResults()">
+                            <i class="fas fa-print"></i> Print Results
+                        </button>
+                    </div>
+                    
+                    <div class="datetime" id="datetime">
+                        <i class="far fa-clock"></i> <span id="current-datetime">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="copyright-info">
+        <i class="fas fa-copyright"></i> 2023 Mohammad Zihad Hasan. All rights reserved.
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
